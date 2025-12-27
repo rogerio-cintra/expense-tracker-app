@@ -164,3 +164,26 @@
 - [x] Adicionar botão de compartilhar relatório mensal
 - [x] Implementar formatação de mensagem para WhatsApp
 - [-] Adicionar opção de compartilhar como imagem (não necessário)
+
+## Sincronização Entre Dispositivos
+- [x] Configurar schema de banco de dados
+- [x] Criar endpoints de API (tRPC) para sincronização
+- [-] Implementar upload de despesas para servidor (requer config OAuth)
+- [-] Implementar download de despesas do servidor (requer config OAuth)
+- [-] Adicionar resolução de conflitos (requer config OAuth)
+- [-] Implementar sincronização automática em background (requer config OAuth)
+- [-] Adicionar indicador de status de sincronização (requer config OAuth)
+
+## Reconhecimento de Texto (OCR)
+- [-] Integrar biblioteca de OCR (requer plugins nativos)
+- [-] Criar interface de captura de comprovante (requer plugins nativos)
+- [-] Implementar extração de valores e descrições (requer plugins nativos)
+- [-] Adicionar validação e correção manual (requer plugins nativos)
+- [-] Integrar OCR com formulário de despesas (requer plugins nativos)
+
+## Lembretes de Contas a Vencer
+- [x] Criar sistema de verificação de vencimentos
+- [x] Implementar agendamento de notificações
+- [x] Adicionar configuração de antecedência de lembrete
+- [x] Criar notificações para despesas pendentes
+- [x] Adicionar visualização de contas próximas do vencimento

@@ -1,6 +1,17 @@
-import { eq } from "drizzle-orm";
+import { eq, and, gte, isNull, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import {
+  InsertUser,
+  users,
+  expenses,
+  recurringExpenses,
+  budgetSettings,
+  syncMetadata,
+  type InsertExpense,
+  type InsertRecurringExpense,
+  type InsertBudgetSettings,
+  type InsertSyncMetadata,
+} from "../drizzle/schema";
 import { ENV } from "./_core/env";
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +100,183 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ===== Expenses =====
+
+export async function getUserExpenses(userId: number, since?: Date) {  
+  const db = await getDb();
+  if (!db) return [];
+
+  const conditions = [eq(expenses.userId, userId), isNull(expenses.deletedAt)];
+  if (since) {
+    conditions.push(gte(expenses.updatedAt, since));
+  }
+
+  return db
+    .select()
+    .from(expenses)
+    .where(and(...conditions))
+    .orderBy(desc(expenses.date));
+}
+
+export async function createExpense(data: InsertExpense) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(expenses).values(data);
+  return data.id;
+}
+
+export async function updateExpense(id: string, userId: number, data: Partial<InsertExpense>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(expenses)
+    .set({ ...data, updatedAt: new Date() })
+    .where(and(eq(expenses.id, id), eq(expenses.userId, userId)));
+}
+
+export async function deleteExpense(id: string, userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(expenses)
+    .set({ deletedAt: new Date(), updatedAt: new Date() })
+    .where(and(eq(expenses.id, id), eq(expenses.userId, userId)));
+}
+
+// ===== Recurring Expenses =====
+
+export async function getUserRecurringExpenses(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select()
+    .from(recurringExpenses)
+    .where(and(eq(recurringExpenses.userId, userId), isNull(recurringExpenses.deletedAt)))
+    .orderBy(desc(recurringExpenses.createdAt));
+}
+
+export async function createRecurringExpense(data: InsertRecurringExpense) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.insert(recurringExpenses).values(data);
+  return data.id;
+}
+
+export async function updateRecurringExpense(
+  id: string,
+  userId: number,
+  data: Partial<InsertRecurringExpense>
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(recurringExpenses)
+    .set({ ...data, updatedAt: new Date() })
+    .where(and(eq(recurringExpenses.id, id), eq(recurringExpenses.userId, userId)));
+}
+
+export async function deleteRecurringExpense(id: string, userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db
+    .update(recurringExpenses)
+    .set({ deletedAt: new Date(), updatedAt: new Date() })
+    .where(and(eq(recurringExpenses.id, id), eq(recurringExpenses.userId, userId)));
+}
+
+// ===== Budget Settings =====
+
+export async function getUserBudgetSettings(userId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const results = await db
+    .select()
+    .from(budgetSettings)
+    .where(eq(budgetSettings.userId, userId))
+    .limit(1);
+
+  return results[0] || null;
+}
+
+export async function upsertBudgetSettings(data: InsertBudgetSettings) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const existing = await getUserBudgetSettings(data.userId);
+
+  if (existing) {
+    await db
+      .update(budgetSettings)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(budgetSettings.userId, data.userId));
+    return existing.id;
+  } else {
+    const result = await db.insert(budgetSettings).values(data);
+    return result[0].insertId;
+  }
+}
+
+// ===== Sync Metadata =====
+
+export async function getLastSync(userId: number, deviceId: string) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const results = await db
+    .select()
+    .from(syncMetadata)
+    .where(and(eq(syncMetadata.userId, userId), eq(syncMetadata.deviceId, deviceId)))
+    .orderBy(desc(syncMetadata.lastSyncAt))
+    .limit(1);
+
+  return results[0] || null;
+}
+
+export async function updateSyncMetadata(data: InsertSyncMetadata) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const existing = await getLastSync(data.userId, data.deviceId);
+
+  if (existing) {
+    await db
+      .update(syncMetadata)
+      .set({ lastSyncAt: data.lastSyncAt, updatedAt: new Date() })
+      .where(eq(syncMetadata.id, existing.id));
+    return existing.id;
+  } else {
+    const result = await db.insert(syncMetadata).values(data);
+    return result[0].insertId;
+  }
+}
+
+// ===== Batch Operations =====
+
+export async function batchCreateExpenses(expensesData: InsertExpense[]) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  if (expensesData.length === 0) return;
+
+  await db.insert(expenses).values(expensesData);
+}
+
+export async function batchUpdateExpenses(
+  updates: Array<{ id: string; data: Partial<InsertExpense> }>,
+  userId: number
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  for (const update of updates) {
+    await updateExpense(update.id, userId, update.data);
+  }
+}
