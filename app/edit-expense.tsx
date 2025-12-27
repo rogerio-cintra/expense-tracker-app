@@ -14,6 +14,7 @@ import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { DatePicker } from "@/components/date-picker";
 import { CategorySelector } from "@/components/category-selector";
+import { ImageAttachments } from "@/components/image-attachments";
 import { useExpenses } from "@/hooks/use-expenses";
 import { useColors } from "@/hooks/use-colors";
 import { ExpenseFormData, ExpenseResponsible, ExpenseStatus } from "@/types/expense";
@@ -42,6 +43,7 @@ export default function EditExpenseScreen() {
   const [loading, setLoading] = useState(false);
 
   const expense = expenses.find((e) => e.id === id);
+  const [attachments, setAttachments] = useState<string[]>([]);
 
   const [formData, setFormData] = useState<ExpenseFormData>({
     description: "",
@@ -66,6 +68,7 @@ export default function EditExpenseScreen() {
         category: expense.category,
         notes: expense.notes || "",
       });
+      setAttachments(expense.attachments || []);
     }
   }, [expense]);
 
@@ -86,7 +89,7 @@ export default function EditExpenseScreen() {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       }
 
-      await updateExpense(id!, formData);
+      await updateExpense(id!, formData, attachments);
 
       Alert.alert("Sucesso", "Despesa atualizada com sucesso!", [
         {
@@ -335,6 +338,12 @@ export default function EditExpenseScreen() {
                   }
                 />
               </View>
+
+              <ImageAttachments
+                attachments={attachments}
+                onAttachmentsChange={setAttachments}
+                maxImages={5}
+              />
             </View>
 
             <Pressable

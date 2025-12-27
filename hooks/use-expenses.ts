@@ -26,7 +26,7 @@ export function useExpenses() {
   }, [loadExpenses]);
 
   const addExpense = useCallback(
-    async (formData: ExpenseFormData) => {
+    async (formData: ExpenseFormData, attachments?: string[]) => {
       try {
         const now = new Date().toISOString();
         const newExpense: Expense = {
@@ -39,6 +39,7 @@ export function useExpenses() {
           status: formData.status,
           category: formData.category,
           notes: formData.notes || undefined,
+          attachments: attachments && attachments.length > 0 ? attachments : undefined,
           createdAt: now,
           updatedAt: now,
         };
@@ -56,11 +57,11 @@ export function useExpenses() {
   );
 
   const updateExpense = useCallback(
-    async (id: string, formData: ExpenseFormData) => {
+    async (id: string, formData: ExpenseFormData, attachments?: string[]) => {
       try {
         const expense = expenses.find((e) => e.id === id);
         if (!expense) {
-          throw new Error("Despesa não encontrada");
+          throw new Error("Despesa n\u00e3o encontrada");
         }
 
         const updatedExpense: Expense = {
@@ -73,6 +74,7 @@ export function useExpenses() {
           status: formData.status,
           category: formData.category,
           notes: formData.notes || undefined,
+          attachments: attachments && attachments.length > 0 ? attachments : undefined,
           updatedAt: new Date().toISOString(),
         };
 

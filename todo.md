@@ -80,7 +80,7 @@
 - [x] Adicionar campo de categoria ao tipo Expense
 - [x] Criar lista de categorias padrão
 - [x] Adicionar seletor de categoria nos formulários
-- [ ] Atualizar gráficos para incluir análise por categoria
+- [x] Atualizar gráficos para incluir análise por categoria
 
 ## Filtros Avançados
 - [x] Criar componente de filtros
@@ -95,3 +95,24 @@
 - [x] Criar função de exportação para Excel
 - [x] Adicionar botão de exportação na tela de despesas
 - [x] Testar exportação em diferentes plataformas
+
+## Gráficos por Categoria
+- [x] Criar componente de gráfico de pizza
+- [x] Calcular distribuição de gastos por categoria
+- [x] Integrar gráficos na tela de relatórios
+- [x] Adicionar legenda e percentuais
+
+## Metas de Gastos Mensais
+- [x] Adicionar campo de metas ao modelo de dados
+- [x] Criar tela de configuração de metas
+- [x] Implementar cálculo de progresso das metas
+- [x] Adicionar alertas visuais quando próximo ou acima da meta
+- [x] Exibir metas na tela inicial
+
+## Anexo de Comprovantes
+- [x] Adicionar campo de imagens ao tipo Expense
+- [x] Implementar seleção de imagens da galeria
+- [x] Implementar captura de foto pela câmera
+- [x] Adicionar visualização de comprovantes anexados
+- [x] Implementar exclusão de comprovantes
+- [x] Integrar anexos nos formulários de adicionar/editar

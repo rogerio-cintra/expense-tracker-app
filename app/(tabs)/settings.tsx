@@ -5,8 +5,10 @@ import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { storage } from "@/lib/storage";
+import { useRouter } from "expo-router";
 
 export default function SettingsScreen() {
+  const router = useRouter();
   const colors = useColors();
   const colorScheme = useColorScheme();
 
@@ -121,9 +123,16 @@ export default function SettingsScreen() {
               Dados
             </Text>
             <SettingItem
+              icon="chart.bar"
+              title="Configurar Metas"
+              subtitle="Defina limites de gastos por categoria"
+              onPress={() => router.push("/budget-settings")}
+            />
+
+            <SettingItem
               icon="trash"
               title="Limpar Dados"
-              subtitle="Apagar todas as despesas"
+              subtitle="Apagar todas as despesas cadastradas"
               onPress={handleClearData}
               destructive
             />

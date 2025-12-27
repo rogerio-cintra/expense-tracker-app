@@ -13,6 +13,7 @@ import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
 import { DatePicker } from "@/components/date-picker";
 import { CategorySelector } from "@/components/category-selector";
+import { ImageAttachments } from "@/components/image-attachments";
 import { useExpenses } from "@/hooks/use-expenses";
 import { useColors } from "@/hooks/use-colors";
 import { ExpenseFormData, ExpenseResponsible, ExpenseStatus } from "@/types/expense";
@@ -38,6 +39,8 @@ export default function AddExpenseScreen() {
   const colors = useColors();
   const { addExpense } = useExpenses();
   const [loading, setLoading] = useState(false);
+
+  const [attachments, setAttachments] = useState<string[]>([]);
 
   const [formData, setFormData] = useState<ExpenseFormData>({
     description: "",
@@ -67,7 +70,7 @@ export default function AddExpenseScreen() {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       }
 
-      await addExpense(formData);
+      await addExpense(formData, attachments);
 
       Alert.alert("Sucesso", "Despesa adicionada com sucesso!", [
         {
@@ -83,6 +86,7 @@ export default function AddExpenseScreen() {
               category: "Outros",
               notes: "",
             });
+            setAttachments([]);
             router.push("/(tabs)");
           },
         },
@@ -283,6 +287,12 @@ export default function AddExpenseScreen() {
                 }
               />
             </View>
+
+            <ImageAttachments
+              attachments={attachments}
+              onAttachmentsChange={setAttachments}
+              maxImages={5}
+            />
           </View>
 
           <Pressable

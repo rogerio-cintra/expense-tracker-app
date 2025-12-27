@@ -29,6 +29,7 @@ export interface Expense {
   status: ExpenseStatus;
   category: ExpenseCategory;
   notes?: string;
+  attachments?: string[]; // Array de URIs de imagens de comprovantes
   createdAt: string; // ISO date string
   updatedAt: string; // ISO date string
 }

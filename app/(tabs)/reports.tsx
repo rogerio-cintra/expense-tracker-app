@@ -1,8 +1,9 @@
 import { View, Text, ScrollView, ActivityIndicator } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { SummaryCard } from "@/components/summary-card";
+import { PieChart } from "@/components/pie-chart";
 import { useExpenses } from "@/hooks/use-expenses";
-import { Expense } from "@/types/expense";
+import { Expense, ExpenseCategory } from "@/types/expense";
 
 export default function ReportsScreen() {
   const { expenses, loading, getSummary } = useExpenses();
@@ -37,6 +38,39 @@ export default function ReportsScreen() {
     return Array.from(responsibleMap.entries()).sort((a, b) => b[1] - a[1]);
   };
 
+  const getExpensesByCategory = () => {
+    const categoryMap = new Map<ExpenseCategory, number>();
+
+    expenses.forEach((expense) => {
+      const total = expense.personalValue + expense.companyValue;
+      const current = categoryMap.get(expense.category) || 0;
+      categoryMap.set(expense.category, current + total);
+    });
+
+    const totalExpenses = Array.from(categoryMap.values()).reduce((a, b) => a + b, 0);
+
+    const categoryColors: Record<ExpenseCategory, string> = {
+      "Alimenta\u00e7\u00e3o": "#FF6B6B",
+      "Transporte": "#4ECDC4",
+      "Moradia": "#45B7D1",
+      "Sa\u00fade": "#96CEB4",
+      "Educa\u00e7\u00e3o": "#FFEAA7",
+      "Lazer": "#DFE6E9",
+      "Vestu\u00e1rio": "#FD79A8",
+      "Servi\u00e7os": "#A29BFE",
+      "Outros": "#B2BEC3",
+    };
+
+    return Array.from(categoryMap.entries())
+      .map(([category, value]) => ({
+        label: category,
+        value,
+        color: categoryColors[category],
+        percentage: (value / totalExpenses) * 100,
+      }))
+      .sort((a, b) => b.value - a.value);
+  };
+
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat("pt-BR", {
       style: "currency",
@@ -65,6 +99,7 @@ export default function ReportsScreen() {
   const summary = getSummary();
   const monthlyExpenses = getExpensesByMonth();
   const expensesByResponsible = getExpensesByResponsible();
+  const expensesByCategory = getExpensesByCategory();
 
   return (
     <ScreenContainer>
@@ -80,6 +115,22 @@ export default function ReportsScreen() {
           </View>
 
           <SummaryCard summary={summary} />
+
+          <View className="bg-surface rounded-2xl p-4 border border-border shadow-sm">
+            <Text className="text-lg font-bold text-foreground mb-4">
+              Gastos por Categoria
+            </Text>
+
+            {expensesByCategory.length === 0 ? (
+              <Text className="text-muted text-center">
+                Nenhum dado dispon\u00edvel
+              </Text>
+            ) : (
+              <View className="items-center">
+                <PieChart data={expensesByCategory} size={220} strokeWidth={40} />
+              </View>
+            )}
+          </View>
 
           <View className="bg-surface rounded-2xl p-4 border border-border shadow-sm">
             <Text className="text-lg font-bold text-foreground mb-4">
