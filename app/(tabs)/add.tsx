@@ -11,6 +11,7 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
+import { DatePicker } from "@/components/date-picker";
 import { useExpenses } from "@/hooks/use-expenses";
 import { useColors } from "@/hooks/use-colors";
 import { ExpenseFormData, ExpenseResponsible, ExpenseStatus } from "@/types/expense";
@@ -162,14 +163,11 @@ export default function AddExpenseScreen() {
               </View>
             </View>
 
-            <View>
-              <Text className="text-sm font-semibold text-foreground mb-2">
-                Data *
-              </Text>
-              <View className="bg-surface rounded-xl px-4 py-3 border border-border">
-                <Text className="text-foreground">{formatDateForDisplay(formData.date)}</Text>
-              </View>
-            </View>
+            <DatePicker
+              label="Data *"
+              value={formData.date}
+              onChange={(date) => setFormData((prev) => ({ ...prev, date }))}
+            />
 
             <View>
               <Text className="text-sm font-semibold text-foreground mb-2">

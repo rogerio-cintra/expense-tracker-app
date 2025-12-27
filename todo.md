@@ -69,3 +69,9 @@
 - [x] Adicionar navegação para edição ao tocar em despesa
 - [x] Testar fluxo de edição completo
 - [x] Testar fluxo de exclusão completo
+
+## Seletor de Data Interativo
+- [x] Criar componente DatePicker reutilizável
+- [x] Integrar DatePicker na tela de adicionar despesa
+- [x] Integrar DatePicker na tela de editar despesa
+- [x] Testar seleção de data em diferentes cenários
