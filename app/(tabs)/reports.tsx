@@ -2,6 +2,7 @@ import { View, Text, ScrollView, ActivityIndicator } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { SummaryCard } from "@/components/summary-card";
 import { PieChart } from "@/components/pie-chart";
+import { LineChart } from "@/components/line-chart";
 import { useExpenses } from "@/hooks/use-expenses";
 import { Expense, ExpenseCategory } from "@/types/expense";
 
@@ -24,6 +25,29 @@ export default function ReportsScreen() {
     return Array.from(monthMap.entries())
       .sort((a, b) => b[0].localeCompare(a[0]))
       .slice(0, 6);
+  };
+
+  const getMonthlyTrend = () => {
+    const monthMap = new Map<string, number>();
+
+    expenses.forEach((expense) => {
+      const date = new Date(expense.date);
+      const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+      const total = expense.personalValue + expense.companyValue;
+
+      const current = monthMap.get(monthKey) || 0;
+      monthMap.set(monthKey, current + total);
+    });
+
+    return Array.from(monthMap.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .slice(-6)
+      .map(([month, value]) => ({
+        label: new Date(month + "-01").toLocaleDateString("pt-BR", {
+          month: "short",
+        }),
+        value,
+      }));
   };
 
   const getExpensesByResponsible = () => {
@@ -100,6 +124,7 @@ export default function ReportsScreen() {
   const monthlyExpenses = getExpensesByMonth();
   const expensesByResponsible = getExpensesByResponsible();
   const expensesByCategory = getExpensesByCategory();
+  const monthlyTrend = getMonthlyTrend();
 
   return (
     <ScreenContainer>
@@ -115,6 +140,25 @@ export default function ReportsScreen() {
           </View>
 
           <SummaryCard summary={summary} />
+
+          <View>
+            <Text className="text-xl font-bold text-foreground mb-3">
+              Tendência de Gastos
+            </Text>
+            {monthlyTrend.length < 2 ? (
+              <View className="bg-surface rounded-2xl p-4 border border-border items-center justify-center" style={{ height: 200 }}>
+                <Text className="text-muted text-center">
+                  Adicione despesas de pelo menos 2 meses para ver a tendência
+                </Text>
+              </View>
+            ) : (
+              <LineChart
+                data={monthlyTrend}
+                title="Evolução Mensal"
+                height={280}
+              />
+            )}
+          </View>
 
           <View className="bg-surface rounded-2xl p-4 border border-border shadow-sm">
             <Text className="text-lg font-bold text-foreground mb-4">

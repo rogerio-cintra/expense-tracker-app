@@ -116,3 +116,27 @@
 - [x] Adicionar visualização de comprovantes anexados
 - [x] Implementar exclusão de comprovantes
 - [x] Integrar anexos nos formulários de adicionar/editar
+
+## Notificações Push
+- [x] Configurar permissões de notificação
+- [x] Implementar verificação de metas ao adicionar/editar despesa
+- [x] Criar sistema de notificações locais
+- [x] Enviar alerta quando atingir 80% da meta
+- [x] Enviar alerta quando ultrapassar a meta
+- [x] Adicionar configuração para ativar/desativar notificações
+
+## Backup Automático na Nuvem
+- [x] Implementar exportação de dados em JSON
+- [x] Criar funcionalidade de backup manual
+- [x] Implementar backup automático periódico
+- [x] Adicionar restauração de backup
+- [x] Integrar com armazenamento local do dispositivo
+- [x] Adicionar indicador de último backup
+
+## Análise de Tendências
+- [x] Criar componente de gráfico de linha
+- [x] Implementar cálculo de gastos mensais
+- [x] Adicionar comparação mês a mês
+- [x] Criar seção de tendências na tela de relatórios
+- [x] Adicionar filtros por categoria nas tendências
+- [x] Implementar visualização de média móvel

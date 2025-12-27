@@ -4,13 +4,19 @@ import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { useNotifications } from "@/hooks/use-notifications";
+import { useBackup } from "@/hooks/use-backup";
 import { storage } from "@/lib/storage";
 import { useRouter } from "expo-router";
+import { Switch } from "react-native";
 
 export default function SettingsScreen() {
   const router = useRouter();
   const colors = useColors();
   const colorScheme = useColorScheme();
+  const { notificationsEnabled, permissionGranted, toggleNotifications, requestPermissions } =
+    useNotifications();
+  const { lastBackupDate, loading: backupLoading, exportBackup } = useBackup();
 
   const handleClearData = () => {
     Alert.alert(
@@ -120,6 +126,45 @@ export default function SettingsScreen() {
 
           <View className="gap-3">
             <Text className="text-sm font-semibold text-muted uppercase tracking-wide px-1">
+              Notificações
+            </Text>
+            <View className="bg-surface rounded-2xl p-4 border border-border">
+              <View className="flex-row items-center justify-between">
+                <View className="flex-row items-center flex-1">
+                  <View className="w-10 h-10 rounded-full bg-primary/20 items-center justify-center mr-3">
+                    <IconSymbol name="paperplane.fill" size={20} color={colors.primary} />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-base font-semibold text-foreground">
+                      Alertas de Metas
+                    </Text>
+                    <Text className="text-sm text-muted mt-1">
+                      {permissionGranted
+                        ? "Receba alertas quando atingir suas metas"
+                        : "Permissão necessária para notificações"}
+                    </Text>
+                  </View>
+                </View>
+                <Switch
+                  value={notificationsEnabled && permissionGranted}
+                  onValueChange={async (value) => {
+                    if (!permissionGranted && value) {
+                      await requestPermissions();
+                    }
+                    if (Platform.OS !== "web") {
+                      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    }
+                    toggleNotifications(value);
+                  }}
+                  trackColor={{ false: colors.border, true: colors.primary }}
+                  thumbColor="#ffffff"
+                />
+              </View>
+            </View>
+          </View>
+
+          <View className="gap-3">
+            <Text className="text-sm font-semibold text-muted uppercase tracking-wide px-1">
               Dados
             </Text>
             <SettingItem
@@ -127,6 +172,17 @@ export default function SettingsScreen() {
               title="Configurar Metas"
               subtitle="Defina limites de gastos por categoria"
               onPress={() => router.push("/budget-settings")}
+            />
+
+            <SettingItem
+              icon="paperplane.fill"
+              title="Fazer Backup"
+              subtitle={
+                lastBackupDate
+                  ? `Último backup: ${new Date(lastBackupDate).toLocaleDateString("pt-BR")}`
+                  : "Exportar todos os dados"
+              }
+              onPress={exportBackup}
             />
 
             <SettingItem
