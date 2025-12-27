@@ -18,49 +18,49 @@ export function SummaryCard({ summary, className }: SummaryCardProps) {
   return (
     <View
       className={cn(
-        "bg-surface rounded-2xl p-4 border border-border shadow-sm",
+        "bg-surface rounded-2xl p-6 border border-border shadow-sm",
         className
       )}
     >
-      <Text className="text-lg font-bold text-foreground mb-4">
+      <Text className="text-xl font-bold text-foreground mb-5">
         Resumo Financeiro
       </Text>
 
-      <View className="gap-3">
+      <View className="gap-4">
         <View className="flex-row items-center justify-between">
-          <Text className="text-sm text-muted">Total de Gastos</Text>
-          <Text className="text-base font-semibold text-foreground">
+          <Text className="text-base text-muted">Total de Gastos</Text>
+          <Text className="text-lg font-semibold text-foreground">
             {formatCurrency(summary.totalExpenses)}
           </Text>
         </View>
 
         <View className="flex-row items-center justify-between">
-          <Text className="text-sm text-success">Pago</Text>
-          <Text className="text-base font-semibold text-success">
+          <Text className="text-base text-success">Pago</Text>
+          <Text className="text-lg font-semibold text-success">
             {formatCurrency(summary.totalPaid)}
           </Text>
         </View>
 
         <View className="flex-row items-center justify-between">
-          <Text className="text-sm text-warning">Pendente</Text>
-          <Text className="text-base font-semibold text-warning">
+          <Text className="text-base text-warning">Pendente</Text>
+          <Text className="text-lg font-semibold text-warning">
             {formatCurrency(summary.totalPending)}
           </Text>
         </View>
 
         {summary.totalOverdue > 0 && (
           <View className="flex-row items-center justify-between">
-            <Text className="text-sm text-error">Atrasado</Text>
-            <Text className="text-base font-semibold text-error">
+            <Text className="text-base text-error">Atrasado</Text>
+            <Text className="text-lg font-semibold text-error">
               {formatCurrency(summary.totalOverdue)}
             </Text>
           </View>
         )}
 
-        <View className="border-t border-border pt-3 mt-1">
+        <View className="border-t border-border pt-4 mt-2">
           <View className="flex-row items-center justify-between">
-            <Text className="text-sm text-muted">Total de Lançamentos</Text>
-            <Text className="text-base font-semibold text-foreground">
+            <Text className="text-base text-muted">Total de Lançamentos</Text>
+            <Text className="text-lg font-semibold text-foreground">
               {summary.expenseCount}
             </Text>
           </View>

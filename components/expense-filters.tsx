@@ -100,12 +100,12 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
         onPress={handleOpenModal}
         style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
       >
-        <View className="flex-row items-center gap-2 bg-surface rounded-xl px-4 py-3 border border-border">
-          <IconSymbol name="magnifyingglass" size={20} color={colors.foreground} />
-          <Text className="text-foreground flex-1">Filtrar despesas</Text>
+        <View className="flex-row items-center gap-3 bg-surface rounded-xl px-6 py-4 border border-border shadow-sm">
+          <IconSymbol name="magnifyingglass" size={24} color={colors.foreground} />
+          <Text className="text-foreground text-base font-medium flex-1">Filtrar despesas</Text>
           {activeFilterCount > 0 && (
-            <View className="bg-primary rounded-full w-6 h-6 items-center justify-center">
-              <Text className="text-background text-xs font-bold">{activeFilterCount}</Text>
+            <View className="bg-primary rounded-full w-7 h-7 items-center justify-center">
+              <Text className="text-background text-sm font-bold">{activeFilterCount}</Text>
             </View>
           )}
         </View>
@@ -113,26 +113,26 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
 
       <Modal visible={showModal} transparent animationType="slide" onRequestClose={() => setShowModal(false)}>
         <View className="flex-1 bg-black/50 justify-end">
-          <View className="bg-background rounded-t-3xl max-h-[85%]">
-            <View className="flex-row items-center justify-between p-4 border-b border-border">
-              <Text className="text-xl font-bold text-foreground">Filtros</Text>
+          <View className="bg-background rounded-t-3xl max-h-[90%] min-h-[500px]">
+            <View className="flex-row items-center justify-between p-6 border-b border-border">
+              <Text className="text-2xl font-bold text-foreground">Filtros</Text>
               <Pressable
                 onPress={() => setShowModal(false)}
                 style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
               >
-                <IconSymbol name="xmark" size={24} color={colors.foreground} />
+                <IconSymbol name="xmark" size={28} color={colors.foreground} />
               </Pressable>
             </View>
 
-            <ScrollView className="flex-1 p-4" contentContainerStyle={{ gap: 24 }}>
+            <ScrollView className="flex-1 p-6" contentContainerStyle={{ gap: 32, paddingBottom: 24 }}>
               {/* Período */}
               <View>
-                <Text className="text-base font-semibold text-foreground mb-3">Período</Text>
-                <View className="gap-3">
+                <Text className="text-lg font-semibold text-foreground mb-4">Período</Text>
+                <View className="gap-4">
                   {years.map((year) => (
                     <View key={year}>
-                      <Text className="text-sm font-medium text-muted mb-2">{year}</Text>
-                      <View className="flex-row flex-wrap gap-2">
+                      <Text className="text-base font-semibold text-muted mb-3">{year}</Text>
+                      <View className="flex-row flex-wrap gap-3">
                         {MONTHS.map((month) => {
                           const isSelected =
                             tempFilters.startDate &&
@@ -153,13 +153,13 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
                             >
                               <View
                                 className={cn(
-                                  "px-3 py-2 rounded-lg border",
+                                  "px-4 py-3 rounded-lg border min-w-[70px] items-center",
                                   isSelected ? "bg-primary border-primary" : "bg-surface border-border"
                                 )}
                               >
                                 <Text
                                   className={cn(
-                                    "text-xs font-medium",
+                                    "text-sm font-semibold",
                                     isSelected ? "text-background" : "text-foreground"
                                   )}
                                 >
@@ -177,8 +177,8 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
 
               {/* Responsável */}
               <View>
-                <Text className="text-base font-semibold text-foreground mb-3">Responsável</Text>
-                <View className="flex-row flex-wrap gap-2">
+                <Text className="text-lg font-semibold text-foreground mb-4">Responsável</Text>
+                <View className="flex-row flex-wrap gap-3">
                   {RESPONSIBLE_OPTIONS.map((option) => (
                     <Pressable
                       key={option}
@@ -195,7 +195,7 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
                     >
                       <View
                         className={cn(
-                          "px-4 py-2 rounded-full border",
+                          "px-5 py-3 rounded-full border",
                           tempFilters.responsible === option
                             ? "bg-primary border-primary"
                             : "bg-surface border-border"
@@ -203,7 +203,7 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
                       >
                         <Text
                           className={cn(
-                            "text-sm font-medium",
+                            "text-base font-medium",
                             tempFilters.responsible === option ? "text-background" : "text-foreground"
                           )}
                         >
@@ -217,8 +217,8 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
 
               {/* Status */}
               <View>
-                <Text className="text-base font-semibold text-foreground mb-3">Status</Text>
-                <View className="flex-row gap-2">
+                <Text className="text-lg font-semibold text-foreground mb-4">Status</Text>
+                <View className="flex-row gap-3">
                   {STATUS_OPTIONS.map((option) => (
                     <Pressable
                       key={option.value}
@@ -235,7 +235,7 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
                     >
                       <View
                         className={cn(
-                          "px-4 py-2 rounded-full border",
+                          "px-5 py-3 rounded-full border",
                           tempFilters.status === option.value
                             ? "bg-primary border-primary"
                             : "bg-surface border-border"
@@ -275,7 +275,7 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
                     >
                       <View
                         className={cn(
-                          "px-4 py-2 rounded-full border",
+                          "px-5 py-3 rounded-full border",
                           tempFilters.category === option
                             ? "bg-primary border-primary"
                             : "bg-surface border-border"
@@ -283,7 +283,7 @@ export function ExpenseFiltersComponent({ filters, onFiltersChange, activeFilter
                       >
                         <Text
                           className={cn(
-                            "text-sm font-medium",
+                            "text-base font-medium",
                             tempFilters.category === option ? "text-background" : "text-foreground"
                           )}
                         >

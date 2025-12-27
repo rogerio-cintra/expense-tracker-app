@@ -223,3 +223,11 @@
 - [ ] Otimizar tamanho de fontes para desktop
 - [ ] Ajustar espaçamentos para telas grandes
 - [ ] Melhorar responsividade de gráficos e tabelas
+
+## Correções Urgentes
+- [x] Extrair todos os 395 registros de 2025 da planilha (atualmente só 100)
+- [x] Atualizar script de importação para processar todos os dados
+- [x] Melhorar visualização dos filtros (espaço muito pequeno)
+- [x] Aumentar espaçamento e tamanho dos componentes de filtro
+- [x] Otimizar layout desktop com grid adequado
+- [x] Melhorar tipografia e espaçamento em telas grandes

@@ -19,8 +19,8 @@ export interface ResponsiveContainerProps extends ViewProps {
 
 /**
  * Container responsivo que adapta o layout para desktop e mobile
- * Em desktop: aplica largura máxima e centraliza
- * Em mobile: ocupa largura total
+ * Em desktop: aplica largura máxima de 1400px, centraliza e adiciona padding horizontal
+ * Em mobile: ocupa largura total sem padding extra
  */
 export function ResponsiveContainer({
   children,
@@ -35,8 +35,9 @@ export function ResponsiveContainer({
     <View
       className={cn(
         "w-full",
-        isDesktop && maxWidth && "max-w-7xl",
+        isDesktop && maxWidth && "max-w-[1400px]",
         isDesktop && center && "mx-auto",
+        isDesktop && "px-8",
         className
       )}
       {...props}

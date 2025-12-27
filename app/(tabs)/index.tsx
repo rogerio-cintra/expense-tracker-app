@@ -45,18 +45,18 @@ export default function HomeScreen() {
   return (
     <ScreenContainer>
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: isDesktop ? 32 : 16, paddingVertical: isDesktop ? 32 : 20 }}
+        contentContainerStyle={{ paddingBottom: isDesktop ? 48 : 24 }}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
         }
       >
         <ResponsiveContainer>
-          <View className="gap-6">
+          <View className={isDesktop ? "gap-8" : "gap-6"}>
           <View>
-            <Text className="text-3xl font-bold text-foreground mb-2">
+            <Text className={isDesktop ? "text-5xl font-bold text-foreground mb-3" : "text-3xl font-bold text-foreground mb-2"}>
               Controle de Gastos
             </Text>
-            <Text className="text-base text-muted">
+            <Text className={isDesktop ? "text-xl text-muted" : "text-base text-muted"}>
               Acompanhe suas despesas do dia a dia
             </Text>
           </View>
