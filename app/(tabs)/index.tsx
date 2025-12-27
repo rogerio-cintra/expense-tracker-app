@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ScreenContainer } from "@/components/screen-container";
 import { SummaryCard } from "@/components/summary-card";
 import { ExpenseCard } from "@/components/expense-card";
+import { DataSeeder } from "@/components/data-seeder";
 import { useExpenses } from "@/hooks/use-expenses";
 import { useRouter } from "expo-router";
 
@@ -46,6 +47,8 @@ export default function HomeScreen() {
               Acompanhe suas despesas do dia a dia
             </Text>
           </View>
+
+          <DataSeeder onComplete={refreshExpenses} />
 
           <SummaryCard summary={summary} />
 

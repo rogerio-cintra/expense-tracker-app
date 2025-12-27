@@ -57,3 +57,8 @@
 - [x] Testar relatórios
 - [ ] Verificar responsividade em diferentes tamanhos de tela
 - [ ] Verificar acessibilidade (contraste, tamanhos de fonte)
+
+## Popular Dados da Planilha
+- [x] Extrair dados de 2025 da planilha do Google Sheets
+- [x] Criar script para importar dados no formato correto
+- [x] Popular AsyncStorage com dados da planilha

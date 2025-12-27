@@ -1,0 +1,802 @@
+[
+  {
+    "description": "Cida - transporte",
+    "personalValue": 150.0,
+    "companyValue": 0,
+    "date": "2025-01-01",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cel e Internet Casa - CTBC",
+    "personalValue": 256.67,
+    "companyValue": 0,
+    "date": "2025-01-03",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Água - Tenente Francisco",
+    "personalValue": 194.51,
+    "companyValue": 0,
+    "date": "2025-01-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Pagamento - Cida",
+    "personalValue": 1592.0,
+    "companyValue": 0,
+    "date": "2025-01-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão mercado Pago",
+    "personalValue": 93.95,
+    "companyValue": 0,
+    "date": "2025-01-07",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Castelinho (boleto)",
+    "personalValue": 273.71,
+    "companyValue": 0,
+    "date": "2025-01-10",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "BrasilPREV",
+    "personalValue": 220.0,
+    "companyValue": 0,
+    "date": "2025-01-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Fono Theo e Gael",
+    "personalValue": 0,
+    "companyValue": 0,
+    "date": "2025-01-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Afeto e Cia",
+    "personalValue": 3496.0,
+    "companyValue": 0,
+    "date": "2025-01-10",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Sem Parar tracker",
+    "personalValue": 341.0,
+    "companyValue": 0,
+    "date": "2025-01-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cel. Vivo - Camila",
+    "personalValue": 50.0,
+    "companyValue": 0,
+    "date": "2025-01-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "PArcela Consórcio 01/",
+    "personalValue": 5000.0,
+    "companyValue": 0,
+    "date": "2025-01-10",
+    "responsible": "Dinheiro Casa",
+    "status": "pago"
+  },
+  {
+    "description": "PArcela Consórcio 01/",
+    "personalValue": 2235.0,
+    "companyValue": 0,
+    "date": "2025-01-10",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Celular Algar Rogério",
+    "personalValue": 40.75,
+    "companyValue": 0,
+    "date": "2025-01-11",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Sicoob PF",
+    "personalValue": 3950.93,
+    "companyValue": 0,
+    "date": "2025-01-11",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão BB",
+    "personalValue": 4819.38,
+    "companyValue": 0,
+    "date": "2025-01-13",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "IPTU",
+    "personalValue": 1705.0,
+    "companyValue": 0,
+    "date": "2025-01-15",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Banco Inter - PF",
+    "personalValue": 4.9,
+    "companyValue": 0,
+    "date": "2025-01-15",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Parcela Casa 13/360",
+    "personalValue": 7000.0,
+    "companyValue": 0,
+    "date": "2025-01-15",
+    "responsible": "Dinheiro Casa",
+    "status": "pago"
+  },
+  {
+    "description": "Licenciamento Tracker",
+    "personalValue": 167.0,
+    "companyValue": 0,
+    "date": "2025-01-17",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "IPVA Tracker",
+    "personalValue": 2799.0,
+    "companyValue": 0,
+    "date": "2025-01-17",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Maçonaria",
+    "personalValue": 240.0,
+    "companyValue": 0,
+    "date": "2025-01-17",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Celular Vivo - Rogério",
+    "personalValue": 55.0,
+    "companyValue": 0,
+    "date": "2025-01-17",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Celular TIM Pessoal (último pagamento)",
+    "personalValue": 66.99,
+    "companyValue": 0,
+    "date": "2025-01-20",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Atacadão",
+    "personalValue": 0,
+    "companyValue": 0,
+    "date": "2025-01-23",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "CPFL - Casa Nova",
+    "personalValue": 67.64,
+    "companyValue": 0,
+    "date": "2025-01-23",
+    "responsible": "Casa Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão XP",
+    "personalValue": 1280.6,
+    "companyValue": 0,
+    "date": "2025-01-25",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Nubank - Camila",
+    "personalValue": 470.0,
+    "companyValue": 0,
+    "date": "2025-01-25",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Bradesco Camila",
+    "personalValue": 435.0,
+    "companyValue": 0,
+    "date": "2025-01-25",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Bradesco Rogério",
+    "personalValue": 302.0,
+    "companyValue": 0,
+    "date": "2025-01-25",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Celular Tim Empresa - Rogério",
+    "personalValue": 52.99,
+    "companyValue": 0,
+    "date": "2025-01-25",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Nubank - Rogério",
+    "personalValue": 4081.72,
+    "companyValue": 0,
+    "date": "2025-01-27",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Amazom",
+    "personalValue": 190.93,
+    "companyValue": 0,
+    "date": "2025-01-28",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Unimed",
+    "personalValue": 1452.0,
+    "companyValue": 0,
+    "date": "2025-01-30",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cida - transporte",
+    "personalValue": 160.0,
+    "companyValue": 0,
+    "date": "2025-02-01",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cel e Internet Casa - CTBC",
+    "personalValue": 256.67,
+    "companyValue": 0,
+    "date": "2025-02-03",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Água - Tenente Francisco",
+    "personalValue": 106.0,
+    "companyValue": 0,
+    "date": "2025-02-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Pagamento - Cida",
+    "personalValue": 1658.18,
+    "companyValue": 0,
+    "date": "2025-02-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Hora extra - Cida",
+    "personalValue": 162.26,
+    "companyValue": 0,
+    "date": "2025-02-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão mercado Pago",
+    "personalValue": 238.85,
+    "companyValue": 0,
+    "date": "2025-02-07",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Castelinho (boleto)",
+    "personalValue": 265.65,
+    "companyValue": 0,
+    "date": "2025-02-10",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "BrasilPREV",
+    "personalValue": 220.0,
+    "companyValue": 0,
+    "date": "2025-02-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Fono Theo e Gael",
+    "personalValue": 2160.0,
+    "companyValue": 0,
+    "date": "2025-02-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Afeto e Cia",
+    "personalValue": 3496.0,
+    "companyValue": 0,
+    "date": "2025-02-10",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Sem Parar tracker",
+    "personalValue": 276.0,
+    "companyValue": 0,
+    "date": "2025-02-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cel. Vivo - Camila",
+    "personalValue": 50.0,
+    "companyValue": 0,
+    "date": "2025-02-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Sicoob PF",
+    "personalValue": 2771.5,
+    "companyValue": 0,
+    "date": "2025-02-11",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão BB",
+    "personalValue": 4184.04,
+    "companyValue": 0,
+    "date": "2025-02-13",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Banco Inter - PF",
+    "personalValue": 4.9,
+    "companyValue": 0,
+    "date": "2025-02-15",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Parcela Casa 14/360",
+    "personalValue": 7000.0,
+    "companyValue": 0,
+    "date": "2025-02-15",
+    "responsible": "Dinheiro Casa",
+    "status": "pago"
+  },
+  {
+    "description": "Maçonaria",
+    "personalValue": 240.0,
+    "companyValue": 0,
+    "date": "2025-02-17",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Celular Vivo - Rogério",
+    "personalValue": 55.0,
+    "companyValue": 0,
+    "date": "2025-02-17",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "e-Social Cida",
+    "personalValue": 295.0,
+    "companyValue": 0,
+    "date": "2025-02-20",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Atacadão",
+    "personalValue": 0,
+    "companyValue": 0,
+    "date": "2025-02-23",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "CPFL - Casa Nova",
+    "personalValue": 49.53,
+    "companyValue": 0,
+    "date": "2025-02-24",
+    "responsible": "Casa Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "IPVA HB20 2ª parcela",
+    "personalValue": 1825.59,
+    "companyValue": 0,
+    "date": "2025-02-24",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão XP",
+    "personalValue": 0,
+    "companyValue": 0,
+    "date": "2025-02-25",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Nubank - Camila",
+    "personalValue": 597.0,
+    "companyValue": 0,
+    "date": "2025-02-25",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Bradesco Camila",
+    "personalValue": 1710.0,
+    "companyValue": 0,
+    "date": "2025-02-25",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Bradesco Rogério",
+    "personalValue": 52.0,
+    "companyValue": 0,
+    "date": "2025-02-25",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Celular Tim Empresa - Rogério",
+    "personalValue": 53.51,
+    "companyValue": 0,
+    "date": "2025-02-25",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Nubank - Rogério",
+    "personalValue": 2021.71,
+    "companyValue": 0,
+    "date": "2025-02-27",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Amazom",
+    "personalValue": 1698.27,
+    "companyValue": 0,
+    "date": "2025-02-28",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Unimed",
+    "personalValue": 1663.0,
+    "companyValue": 0,
+    "date": "2025-02-28",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cida - transporte",
+    "personalValue": 200.0,
+    "companyValue": 0,
+    "date": "2025-03-01",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cel e Internet Casa - CTBC",
+    "personalValue": 256.67,
+    "companyValue": 0,
+    "date": "2025-03-03",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Água - Tenente Francisco",
+    "personalValue": 268.0,
+    "companyValue": 0,
+    "date": "2025-03-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Pagamento - Cida",
+    "personalValue": 1700.0,
+    "companyValue": 0,
+    "date": "2025-03-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Hora extra - Cida",
+    "personalValue": 310.0,
+    "companyValue": 0,
+    "date": "2025-03-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão mercado Pago",
+    "personalValue": 281.71,
+    "companyValue": 0,
+    "date": "2025-03-07",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Castelinho (boleto)",
+    "personalValue": 265.65,
+    "companyValue": 0,
+    "date": "2025-03-10",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "BrasilPREV",
+    "personalValue": 220.0,
+    "companyValue": 0,
+    "date": "2025-03-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Fono Theo e Gael",
+    "personalValue": 2376.0,
+    "companyValue": 0,
+    "date": "2025-03-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "TO Theo",
+    "personalValue": 680.0,
+    "companyValue": 0,
+    "date": "2025-03-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Afeto e Cia",
+    "personalValue": 3496.0,
+    "companyValue": 0,
+    "date": "2025-03-10",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Sem Parar tracker",
+    "personalValue": 160.0,
+    "companyValue": 0,
+    "date": "2025-03-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cel. Vivo - Camila",
+    "personalValue": 50.0,
+    "companyValue": 0,
+    "date": "2025-03-10",
+    "responsible": "Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Sicoob PF",
+    "personalValue": 3078.75,
+    "companyValue": 0,
+    "date": "2025-03-11",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão BB",
+    "personalValue": 4850.0,
+    "companyValue": 0,
+    "date": "2025-03-13",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Mercado Pago Camila",
+    "personalValue": 283.33,
+    "companyValue": 0,
+    "date": "2025-03-14",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Banco Inter - PF",
+    "personalValue": 7.5,
+    "companyValue": 0,
+    "date": "2025-03-15",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Parcela Casa 14/360",
+    "personalValue": 4400.0,
+    "companyValue": 0,
+    "date": "2025-03-15",
+    "responsible": "Dinheiro Casa",
+    "status": "pago"
+  },
+  {
+    "description": "Maçonaria",
+    "personalValue": 240.0,
+    "companyValue": 0,
+    "date": "2025-03-17",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Celular Vivo - Rogério",
+    "personalValue": 55.0,
+    "companyValue": 0,
+    "date": "2025-03-17",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "e-Social Cida",
+    "personalValue": 512.0,
+    "companyValue": 0,
+    "date": "2025-03-20",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Atacadão",
+    "personalValue": 0,
+    "companyValue": 0,
+    "date": "2025-03-23",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "CPFL - Casa Nova",
+    "personalValue": 76.0,
+    "companyValue": 0,
+    "date": "2025-03-24",
+    "responsible": "Casa Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão XP",
+    "personalValue": 208.73,
+    "companyValue": 0,
+    "date": "2025-03-25",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Nubank - Camila",
+    "personalValue": 220.0,
+    "companyValue": 0,
+    "date": "2025-03-25",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Bradesco Camila",
+    "personalValue": 1355.0,
+    "companyValue": 0,
+    "date": "2025-03-25",
+    "responsible": "Cartões Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Celular Tim Empresa - Rogério",
+    "personalValue": 52.99,
+    "companyValue": 0,
+    "date": "2025-03-25",
+    "responsible": "Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Nubank - Rogério",
+    "personalValue": 2028.9,
+    "companyValue": 0,
+    "date": "2025-03-27",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão Amazom",
+    "personalValue": 337.0,
+    "companyValue": 0,
+    "date": "2025-03-28",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  },
+  {
+    "description": "Unimed",
+    "personalValue": 1243.0,
+    "companyValue": 0,
+    "date": "2025-03-30",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cida - transporte",
+    "personalValue": 210.0,
+    "companyValue": 0,
+    "date": "2025-04-01",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cel e Internet Casa - CTBC",
+    "personalValue": 256.67,
+    "companyValue": 0,
+    "date": "2025-04-03",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Água - Tenente Francisco",
+    "personalValue": 17.2,
+    "companyValue": 0,
+    "date": "2025-04-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Pagamento - Cida",
+    "personalValue": 1701.72,
+    "companyValue": 0,
+    "date": "2025-04-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Hora extra - Cida",
+    "personalValue": 288.32,
+    "companyValue": 0,
+    "date": "2025-04-05",
+    "responsible": "Casa Camila",
+    "status": "pago"
+  },
+  {
+    "description": "Cartão mercado Pago",
+    "personalValue": 232.78,
+    "companyValue": 0,
+    "date": "2025-04-07",
+    "responsible": "Cartões Rogério",
+    "status": "pago"
+  }
+]
