@@ -75,3 +75,23 @@
 - [x] Integrar DatePicker na tela de adicionar despesa
 - [x] Integrar DatePicker na tela de editar despesa
 - [x] Testar seleção de data em diferentes cenários
+
+## Sistema de Categorias
+- [x] Adicionar campo de categoria ao tipo Expense
+- [x] Criar lista de categorias padrão
+- [x] Adicionar seletor de categoria nos formulários
+- [ ] Atualizar gráficos para incluir análise por categoria
+
+## Filtros Avançados
+- [x] Criar componente de filtros
+- [x] Implementar filtro por período (mês/ano)
+- [x] Implementar filtro por responsável
+- [x] Implementar filtro por status
+- [x] Implementar filtro por categoria
+- [x] Integrar filtros na tela de despesas
+
+## Exportação de Dados
+- [x] Criar função de exportação para CSV
+- [x] Criar função de exportação para Excel
+- [x] Adicionar botão de exportação na tela de despesas
+- [x] Testar exportação em diferentes plataformas

@@ -37,6 +37,7 @@ export function useExpenses() {
           date: formData.date.toISOString(),
           responsible: formData.responsible,
           status: formData.status,
+          category: formData.category,
           notes: formData.notes || undefined,
           createdAt: now,
           updatedAt: now,
@@ -70,6 +71,7 @@ export function useExpenses() {
           date: formData.date.toISOString(),
           responsible: formData.responsible,
           status: formData.status,
+          category: formData.category,
           notes: formData.notes || undefined,
           updatedAt: new Date().toISOString(),
         };
@@ -115,6 +117,10 @@ export function useExpenses() {
         }
 
         if (filters.status && expense.status !== filters.status) {
+          return false;
+        }
+
+        if (filters.category && expense.category !== filters.category) {
           return false;
         }
 

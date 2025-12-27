@@ -32,6 +32,7 @@ describe("Edit and Delete Expenses", () => {
       date: new Date().toISOString(),
       responsible: "Casa Camila",
       status: "pendente",
+      category: "Outros" as const,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -43,6 +44,7 @@ describe("Edit and Delete Expenses", () => {
       description: "Supermercado Atualizado",
       personalValue: 200.0,
       status: "pago" as const,
+      category: "Outros" as const,
     };
 
     await storage.updateExpense(updatedExpense);
@@ -63,6 +65,7 @@ describe("Edit and Delete Expenses", () => {
       date: new Date().toISOString(),
       responsible: "Casa Camila",
       status: "pago",
+      category: "Outros" as const,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -75,6 +78,7 @@ describe("Edit and Delete Expenses", () => {
       date: new Date().toISOString(),
       responsible: "Casa Rogério",
       status: "pendente",
+      category: "Outros" as const,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -103,6 +107,7 @@ describe("Edit and Delete Expenses", () => {
         date: new Date().toISOString(),
         responsible: "Casa Camila",
         status: "pago",
+      category: "Outros" as const,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       },
@@ -114,6 +119,7 @@ describe("Edit and Delete Expenses", () => {
         date: new Date().toISOString(),
         responsible: "Casa Rogério",
         status: "pendente",
+      category: "Outros" as const,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       },
@@ -125,6 +131,7 @@ describe("Edit and Delete Expenses", () => {
         date: new Date().toISOString(),
         responsible: "Camila",
         status: "atrasado",
+      category: "Outros" as const,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       },
@@ -152,6 +159,7 @@ describe("Edit and Delete Expenses", () => {
       date: "2025-01-01",
       responsible: "Casa Camila",
       status: "pendente",
+      category: "Outros" as const,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -161,6 +169,7 @@ describe("Edit and Delete Expenses", () => {
     const partialUpdate = {
       ...expense,
       status: "pago" as const,
+      category: "Outros" as const,
     };
 
     await storage.updateExpense(partialUpdate);
@@ -181,6 +190,7 @@ describe("Edit and Delete Expenses", () => {
       date: new Date().toISOString(),
       responsible: "Casa Camila",
       status: "pago",
+      category: "Outros" as const,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };

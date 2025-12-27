@@ -12,6 +12,7 @@ import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
 import { DatePicker } from "@/components/date-picker";
+import { CategorySelector } from "@/components/category-selector";
 import { useExpenses } from "@/hooks/use-expenses";
 import { useColors } from "@/hooks/use-colors";
 import { ExpenseFormData, ExpenseResponsible, ExpenseStatus } from "@/types/expense";
@@ -45,6 +46,7 @@ export default function AddExpenseScreen() {
     date: new Date(),
     responsible: "Casa Camila",
     status: "pendente",
+    category: "Outros",
     notes: "",
   });
 
@@ -78,6 +80,7 @@ export default function AddExpenseScreen() {
               date: new Date(),
               responsible: "Casa Camila",
               status: "pendente",
+              category: "Outros",
               notes: "",
             });
             router.push("/(tabs)");
@@ -256,6 +259,12 @@ export default function AddExpenseScreen() {
                 ))}
               </View>
             </View>
+
+            <CategorySelector
+              label="Categoria *"
+              value={formData.category}
+              onChange={(category) => setFormData((prev) => ({ ...prev, category }))}
+            />
 
             <View>
               <Text className="text-sm font-semibold text-foreground mb-2">

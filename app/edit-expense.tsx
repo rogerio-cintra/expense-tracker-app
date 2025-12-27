@@ -13,6 +13,7 @@ import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { DatePicker } from "@/components/date-picker";
+import { CategorySelector } from "@/components/category-selector";
 import { useExpenses } from "@/hooks/use-expenses";
 import { useColors } from "@/hooks/use-colors";
 import { ExpenseFormData, ExpenseResponsible, ExpenseStatus } from "@/types/expense";
@@ -49,6 +50,7 @@ export default function EditExpenseScreen() {
     date: new Date(),
     responsible: "Casa Camila",
     status: "pendente",
+    category: "Outros",
     notes: "",
   });
 
@@ -61,6 +63,7 @@ export default function EditExpenseScreen() {
         date: new Date(expense.date),
         responsible: expense.responsible,
         status: expense.status,
+        category: expense.category,
         notes: expense.notes || "",
       });
     }
@@ -308,6 +311,12 @@ export default function EditExpenseScreen() {
                   ))}
                 </View>
               </View>
+
+              <CategorySelector
+                label="Categoria *"
+                value={formData.category}
+                onChange={(category) => setFormData((prev) => ({ ...prev, category }))}
+              />
 
               <View>
                 <Text className="text-sm font-semibold text-foreground mb-2">

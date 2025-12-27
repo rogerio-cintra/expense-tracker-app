@@ -33,6 +33,7 @@ describe("Expense Storage", () => {
       date: new Date().toISOString(),
       responsible: "Casa Camila",
       status: "pago",
+      category: "Outros",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -54,6 +55,7 @@ describe("Expense Storage", () => {
       date: new Date().toISOString(),
       responsible: "Casa Rogério",
       status: "pendente",
+      category: "Outros",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -61,6 +63,7 @@ describe("Expense Storage", () => {
     await storage.addExpense(expense);
 
     const updatedExpense = { ...expense, status: "pago" as const };
+
     await storage.updateExpense(updatedExpense);
 
     const expenses = await storage.getExpenses();
@@ -76,6 +79,7 @@ describe("Expense Storage", () => {
       date: new Date().toISOString(),
       responsible: "Casa Camila",
       status: "pago",
+      category: "Outros",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -101,6 +105,7 @@ describe("Expense Storage", () => {
       date: new Date().toISOString(),
       responsible: "Casa Camila",
       status: "pago",
+      category: "Outros",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -113,6 +118,7 @@ describe("Expense Storage", () => {
       date: new Date().toISOString(),
       responsible: "Casa Rogério",
       status: "pendente",
+      category: "Outros",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -135,6 +141,7 @@ describe("Expense Calculations", () => {
       date: new Date().toISOString(),
       responsible: "Casa Camila",
       status: "pago",
+      category: "Outros",
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -153,6 +160,7 @@ describe("Expense Calculations", () => {
         date: new Date().toISOString(),
         responsible: "Casa Camila",
         status: "pago",
+        category: "Alimenta\u00e7\u00e3o",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       },
@@ -164,6 +172,7 @@ describe("Expense Calculations", () => {
         date: new Date().toISOString(),
         responsible: "Casa Rogério",
         status: "pendente",
+        category: "Transporte",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       },
@@ -175,6 +184,7 @@ describe("Expense Calculations", () => {
         date: new Date().toISOString(),
         responsible: "Casa Camila",
         status: "atrasado",
+        category: "Moradia",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       },

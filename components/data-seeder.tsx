@@ -55,6 +55,7 @@ export function DataSeeder({ onComplete }: { onComplete?: () => void }) {
           date: item.date,
           responsible: item.responsible as any,
           status: item.status,
+          category: "Outros",
           createdAt: now,
           updatedAt: now,
         };
