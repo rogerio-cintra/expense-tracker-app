@@ -175,6 +175,13 @@ export default function SettingsScreen() {
             />
 
             <SettingItem
+              icon="house.fill"
+              title="Despesas Recorrentes"
+              subtitle="Gerencie contas que se repetem mensalmente"
+              onPress={() => router.push("/recurring-expenses")}
+            />
+
+            <SettingItem
               icon="paperplane.fill"
               title="Fazer Backup"
               subtitle={

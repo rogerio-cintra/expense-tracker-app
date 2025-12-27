@@ -1,13 +1,19 @@
-import { View, Text, ScrollView, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, ActivityIndicator, Pressable, Platform } from "react-native";
+import * as Haptics from "expo-haptics";
+import { IconSymbol } from "@/components/ui/icon-symbol";
+import { useColors } from "@/hooks/use-colors";
 import { ScreenContainer } from "@/components/screen-container";
 import { SummaryCard } from "@/components/summary-card";
 import { PieChart } from "@/components/pie-chart";
 import { LineChart } from "@/components/line-chart";
 import { useExpenses } from "@/hooks/use-expenses";
+import { useShare } from "@/hooks/use-share";
 import { Expense, ExpenseCategory } from "@/types/expense";
 
 export default function ReportsScreen() {
+  const colors = useColors();
   const { expenses, loading, getSummary } = useExpenses();
+  const { shareMonthlyReport } = useShare();
 
   const getExpensesByMonth = () => {
     const monthMap = new Map<string, Expense[]>();
@@ -130,13 +136,35 @@ export default function ReportsScreen() {
     <ScreenContainer>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 20 }}>
         <View className="gap-6">
-          <View>
-            <Text className="text-3xl font-bold text-foreground mb-2">
-              Relatórios
-            </Text>
-            <Text className="text-base text-muted">
-              Análise detalhada dos seus gastos
-            </Text>
+          <View className="flex-row items-center justify-between">
+            <View className="flex-1">
+              <Text className="text-3xl font-bold text-foreground mb-2">
+                Relatórios
+              </Text>
+              <Text className="text-base text-muted">
+                Análise detalhada dos seus gastos
+              </Text>
+            </View>
+
+            <Pressable
+              onPress={() => {
+                if (Platform.OS !== "web") {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                }
+                const currentMonth = new Date().toISOString().slice(0, 7);
+                shareMonthlyReport(expenses, currentMonth);
+              }}
+              style={({ pressed }) => [
+                {
+                  opacity: pressed ? 0.7 : 1,
+                  transform: [{ scale: pressed ? 0.97 : 1 }],
+                },
+              ]}
+            >
+              <View className="w-12 h-12 rounded-full bg-primary items-center justify-center">
+                <IconSymbol name="paperplane.fill" size={20} color={colors.background} />
+              </View>
+            </Pressable>
           </View>
 
           <SummaryCard summary={summary} />

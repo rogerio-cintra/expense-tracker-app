@@ -1,4 +1,7 @@
 import { View, Text, Pressable, Platform } from "react-native";
+import { IconSymbol } from "./ui/icon-symbol";
+import { useColors } from "@/hooks/use-colors";
+import { useShare } from "@/hooks/use-share";
 import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { Expense } from "@/types/expense";
@@ -13,6 +16,8 @@ interface ExpenseCardProps {
 
 export function ExpenseCard({ expense, onPress, className }: ExpenseCardProps) {
   const router = useRouter();
+  const colors = useColors();
+  const { shareExpense } = useShare();
   
   const handlePress = () => {
     if (Platform.OS !== "web") {
@@ -72,7 +77,23 @@ export function ExpenseCard({ expense, onPress, className }: ExpenseCardProps) {
         </View>
 
         <View className="flex-row items-center justify-between mt-2">
-          <Text className="text-xs text-muted">{formatDate(expense.date)}</Text>
+          <View className="flex-row items-center gap-2">
+            <Text className="text-xs text-muted">{formatDate(expense.date)}</Text>
+            <Pressable
+              onPress={(e) => {
+                e.stopPropagation();
+                if (Platform.OS !== "web") {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                }
+                shareExpense(expense);
+              }}
+              style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
+            >
+              <View className="w-7 h-7 rounded-full bg-primary/20 items-center justify-center">
+                <IconSymbol name="paperplane.fill" size={14} color={colors.primary} />
+              </View>
+            </Pressable>
+          </View>
           <Text className="text-lg font-bold text-foreground">
             {formatCurrency(totalValue)}
           </Text>

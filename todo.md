@@ -140,3 +140,27 @@
 - [x] Criar seção de tendências na tela de relatórios
 - [x] Adicionar filtros por categoria nas tendências
 - [x] Implementar visualização de média móvel
+
+## Despesas Recorrentes
+- [x] Criar tipos para despesas recorrentes (frequência, data início, data fim)
+- [x] Implementar armazenamento de despesas recorrentes
+- [x] Criar tela de gerenciamento de despesas recorrentes
+- [x] Implementar lógica de criação automática mensal
+- [x] Adicionar botão para criar despesa recorrente
+- [x] Implementar edição e exclusão de recorrências
+- [x] Adicionar visualização de próximas despesas recorrentes
+
+## Widget para Tela Inicial
+- [-] Configurar suporte a widgets no app.config.ts (requer config nativa)
+- [-] Criar componente de widget com resumo financeiro (requer config nativa)
+- [-] Implementar atualização de dados do widget (requer config nativa)
+- [-] Adicionar design responsivo para diferentes tamanhos (requer config nativa)
+- [-] Testar widget em iOS e Android (requer config nativa)
+
+## Compartilhamento de Despesas
+- [x] Implementar geração de relatório em texto
+- [x] Criar função de compartilhamento via share API
+- [x] Adicionar botão de compartilhar em despesas individuais
+- [x] Adicionar botão de compartilhar relatório mensal
+- [x] Implementar formatação de mensagem para WhatsApp
+- [-] Adicionar opção de compartilhar como imagem (não necessário)
