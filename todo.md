@@ -1,0 +1,59 @@
+# Project TODO
+
+## Estrutura de Dados e Armazenamento
+- [x] Criar tipos TypeScript para Expense
+- [x] Implementar funções de armazenamento com AsyncStorage
+- [x] Criar hooks personalizados para gerenciar despesas (useExpenses)
+- [x] Implementar funções de CRUD (Create, Read, Update, Delete)
+
+## Componentes UI
+- [x] Criar ExpenseCard component
+- [x] Criar ExpenseForm component
+- [ ] Criar FilterSheet component
+- [x] Criar SummaryCard component
+- [x] Criar StatusBadge component
+- [ ] Criar FAB (Floating Action Button) component
+- [x] Adicionar ícones necessários ao icon-symbol.tsx
+
+## Telas Principais
+- [x] Implementar tela Home com resumo financeiro
+- [x] Implementar tela de lista de despesas
+- [x] Implementar tela de adicionar/editar despesa
+- [x] Implementar tela de relatórios
+- [x] Implementar tela de configurações
+
+## Navegação
+- [x] Configurar Tab Bar com 5 abas
+- [ ] Adicionar navegação entre telas
+- [ ] Implementar navegação modal para adicionar/editar
+
+## Funcionalidades
+- [x] Implementar filtros (por data, responsável, status)
+- [x] Implementar busca de despesas
+- [x] Implementar cálculos de totais e resumos
+- [x] Implementar validação de formulários
+- [x] Implementar feedback háptico para ações
+
+## Relatórios e Visualizações
+- [x] Implementar gráficos de gastos por mês
+- [x] Implementar gráficos de gastos por responsável
+- [x] Implementar gráficos de gastos por status
+- [x] Implementar resumos numéricos
+
+## Personalização e Configurações
+- [x] Implementar alternância de tema (claro/escuro)
+- [ ] Implementar exportação de dados
+- [ ] Implementar importação de dados
+
+## Branding
+- [x] Gerar logo personalizado do aplicativo
+- [x] Atualizar app.config.ts com nome e logo
+- [x] Copiar logo para todos os locais necessários
+
+## Testes e Refinamento
+- [x] Testar fluxo de adicionar despesa
+- [x] Testar fluxo de editar despesa
+- [x] Testar filtros e busca
+- [x] Testar relatórios
+- [ ] Verificar responsividade em diferentes tamanhos de tela
+- [ ] Verificar acessibilidade (contraste, tamanhos de fonte)
