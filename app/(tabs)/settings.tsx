@@ -247,6 +247,13 @@ export default function SettingsScreen() {
             </Text>
             <SettingItem
               icon="chart.bar"
+              title="Dashboard de Estatísticas"
+              subtitle="Visão geral anual e comparações"
+              onPress={() => router.push("/dashboard")}
+            />
+
+            <SettingItem
+              icon="gear"
               title="Configurar Metas"
               subtitle="Defina limites de gastos por categoria"
               onPress={() => router.push("/budget-settings")}
@@ -255,8 +262,15 @@ export default function SettingsScreen() {
             <SettingItem
               icon="house.fill"
               title="Despesas Recorrentes"
-              subtitle="Gerencie contas que se repetem mensalmente"
+              subtitle="Gerencie contas mensais fixas"
               onPress={() => router.push("/recurring-expenses")}
+            />
+
+            <SettingItem
+              icon="paperplane.fill"
+              title="Importar Extrato Bancário"
+              subtitle="Importe transações de arquivos CSV"
+              onPress={() => router.push("/import-bank")}
             />
 
             <SettingItem

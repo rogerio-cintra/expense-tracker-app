@@ -187,3 +187,29 @@
 - [x] Adicionar configuração de antecedência de lembrete
 - [x] Criar notificações para despesas pendentes
 - [x] Adicionar visualização de contas próximas do vencimento
+
+## Dashboard de Estatísticas
+- [x] Criar tela de dashboard com visão anual
+- [x] Implementar gráfico de gastos mensais do ano
+- [x] Adicionar comparação ano a ano
+- [x] Criar cards de estatísticas (maior gasto, categoria mais cara, média mensal)
+- [x] Implementar gráfico de evolução por categoria
+- [x] Adicionar filtros por ano
+- [x] Criar seção de insights e sugestões
+
+## Modo Familiar Compartilhado
+- [ ] Criar sistema de convites para membros da família
+- [ ] Implementar permissões de acesso (admin, editor, visualizador)
+- [ ] Adicionar sincronização em tempo real entre dispositivos
+- [ ] Criar tela de gerenciamento de membros
+- [ ] Implementar filtros por membro da família
+- [ ] Adicionar notificações de atividades de outros membros
+
+## Importação de Extratos Bancários
+- [-] Criar parser para arquivos OFX (não implementado)
+- [x] Criar parser para arquivos CSV
+- [x] Implementar tela de upload de arquivo
+- [x] Criar mapeamento automático de categorias
+- [x] Implementar revisão e confirmação de transações
+- [x] Adicionar detecção de duplicatas
+- [-] Criar histórico de importações (não necessário)
