@@ -1,4 +1,5 @@
 import { View, Text, Pressable, Platform } from "react-native";
+import { useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { Expense } from "@/types/expense";
 import { StatusBadge } from "./status-badge";
@@ -11,11 +12,17 @@ interface ExpenseCardProps {
 }
 
 export function ExpenseCard({ expense, onPress, className }: ExpenseCardProps) {
+  const router = useRouter();
+  
   const handlePress = () => {
     if (Platform.OS !== "web") {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
-    onPress?.();
+    if (onPress) {
+      onPress();
+    } else {
+      router.push(`/edit-expense?id=${expense.id}`);
+    }
   };
 
   const formatCurrency = (value: number) => {

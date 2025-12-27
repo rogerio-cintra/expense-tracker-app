@@ -62,3 +62,10 @@
 - [x] Extrair dados de 2025 da planilha do Google Sheets
 - [x] Criar script para importar dados no formato correto
 - [x] Popular AsyncStorage com dados da planilha
+
+## Edição e Exclusão de Despesas
+- [x] Criar tela modal de edição de despesas
+- [x] Implementar funcionalidade de exclusão com confirmação
+- [x] Adicionar navegação para edição ao tocar em despesa
+- [x] Testar fluxo de edição completo
+- [x] Testar fluxo de exclusão completo
