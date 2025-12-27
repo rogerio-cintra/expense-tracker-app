@@ -1,6 +1,7 @@
-import { ScrollView, Text, View, ActivityIndicator, RefreshControl } from "react-native";
+import { ScrollView, View, Text, ActivityIndicator, RefreshControl } from "react-native";
 import { useState } from "react";
 import { ScreenContainer } from "@/components/screen-container";
+import { ResponsiveContainer } from "@/components/responsive-container";
 import { SummaryCard } from "@/components/summary-card";
 import { ExpenseCard } from "@/components/expense-card";
 import { DataSeeder } from "@/components/data-seeder";
@@ -8,9 +9,11 @@ import { BudgetCard } from "@/components/budget-card";
 import { useExpenses } from "@/hooks/use-expenses";
 import { useBudget } from "@/hooks/use-budget";
 import { useRouter } from "expo-router";
+import { useResponsive } from "@/hooks/use-responsive";
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { isDesktop } = useResponsive();
   const { expenses, loading, getSummary, getRecentExpenses, refreshExpenses } = useExpenses();
   const { getCategoryBudgets, getTotalBudget, getAlertLevel, loading: budgetLoading } = useBudget();
   const [refreshing, setRefreshing] = useState(false);
@@ -42,12 +45,13 @@ export default function HomeScreen() {
   return (
     <ScreenContainer>
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 20 }}
+        contentContainerStyle={{ paddingHorizontal: isDesktop ? 32 : 16, paddingVertical: isDesktop ? 32 : 20 }}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
         }
       >
-        <View className="gap-6">
+        <ResponsiveContainer>
+          <View className="gap-6">
           <View>
             <Text className="text-3xl font-bold text-foreground mb-2">
               Controle de Gastos
@@ -155,6 +159,7 @@ export default function HomeScreen() {
             )}
           </View>
         </View>
+        </ResponsiveContainer>
       </ScrollView>
     </ScreenContainer>
   );

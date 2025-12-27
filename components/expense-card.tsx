@@ -51,9 +51,10 @@ export function ExpenseCard({ expense, onPress, className }: ExpenseCardProps) {
   return (
     <Pressable
       onPress={handlePress}
-      style={({ pressed }) => [
+      style={({ pressed, hovered }: any) => [
         {
-          opacity: pressed ? 0.7 : 1,
+          opacity: pressed ? 0.7 : hovered ? 0.95 : 1,
+          cursor: 'pointer',
         },
       ]}
     >
@@ -87,7 +88,7 @@ export function ExpenseCard({ expense, onPress, className }: ExpenseCardProps) {
                 }
                 shareExpense(expense);
               }}
-              style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
+              style={({ pressed, hovered }: any) => [{ opacity: pressed ? 0.7 : hovered ? 0.8 : 1, cursor: 'pointer' }]}
             >
               <View className="w-7 h-7 rounded-full bg-primary/20 items-center justify-center">
                 <IconSymbol name="paperplane.fill" size={14} color={colors.primary} />

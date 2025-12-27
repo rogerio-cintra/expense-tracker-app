@@ -213,3 +213,13 @@
 - [x] Implementar revisão e confirmação de transações
 - [x] Adicionar detecção de duplicatas
 - [-] Criar histórico de importações (não necessário)
+
+## Otimização Web Desktop
+- [ ] Adicionar largura máxima para telas desktop (max-w-7xl)
+- [ ] Implementar layout em grid de 2 colunas para desktop
+- [ ] Adaptar tab bar para sidebar em desktop
+- [ ] Melhorar hover states em botões e cards
+- [ ] Adicionar suporte a atalhos de teclado
+- [ ] Otimizar tamanho de fontes para desktop
+- [ ] Ajustar espaçamentos para telas grandes
+- [ ] Melhorar responsividade de gráficos e tabelas
