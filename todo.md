@@ -231,3 +231,10 @@
 - [x] Aumentar espaçamento e tamanho dos componentes de filtro
 - [x] Otimizar layout desktop com grid adequado
 - [x] Melhorar tipografia e espaçamento em telas grandes
+
+## Publicação no GitHub
+- [ ] Criar repositório no GitHub
+- [ ] Adicionar .gitignore apropriado
+- [ ] Fazer commit inicial com todo o código
+- [ ] Criar README.md com documentação
+- [ ] Fazer push para o repositório remoto
