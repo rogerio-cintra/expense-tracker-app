@@ -233,8 +233,8 @@
 - [x] Melhorar tipografia e espaçamento em telas grandes
 
 ## Publicação no GitHub
-- [ ] Criar repositório no GitHub
-- [ ] Adicionar .gitignore apropriado
-- [ ] Fazer commit inicial com todo o código
+- [x] Criar repositório no GitHub
+- [x] Adicionar .gitignore apropriado
+- [x] Fazer commit inicial com todo o código
 - [ ] Criar README.md com documentação
-- [ ] Fazer push para o repositório remoto
+- [x] Fazer push para o repositório remoto
